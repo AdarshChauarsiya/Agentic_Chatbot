@@ -12,7 +12,7 @@ import re
 import time
 
 import streamlit as st
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 from langchain_core.messages import HumanMessage
 
 from core.agent import build_agent, pretty_args, run_agent, system_message
@@ -73,9 +73,13 @@ def initials(name: str) -> str:
 
 
 # ─────────────────────────────────── Setup ────────────────────────────────────
+ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+
+
 def load_from_env():
-    load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
-    env = os.environ.get
+    """Read keys from the local .env file only (never from server env vars / hosted secrets)."""
+    values = dotenv_values(ENV_FILE) if os.path.isfile(ENV_FILE) else {}
+    env = lambda k, default=None: values.get(k) or default
     if env("GROQ_API_KEY"):
         cfg.update(provider="groq", llm_key=env("GROQ_API_KEY"))
     elif env("OPENAI_API_KEY"):
@@ -173,7 +177,7 @@ def setup_form():
             name = st.text_input("Your name", value=cfg["user_name"], key="w_name",
                                  placeholder="e.g. Adarsh", label_visibility="collapsed")
             c1, c2 = st.columns([1, 1])
-            if c1.button("↺ Load from .env", help="Reads GROQ_API_KEY, TAVILY_API_KEY, WEATHER_API_KEY, SARVAM_API_KEY, LOAN_API_URL"):
+            if os.path.isfile(ENV_FILE) and c1.button("↺ Load from .env", help="Reads GROQ_API_KEY, TAVILY_API_KEY, WEATHER_API_KEY, SARVAM_API_KEY, LOAN_API_URL"):
                 load_from_env()
                 ss.flash = "Loaded the keys found in .env — review them in the next steps."
                 st.rerun()

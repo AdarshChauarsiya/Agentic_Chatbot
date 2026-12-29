@@ -37,6 +37,17 @@ Then enter `http://127.0.0.1:5000` as the Loan API URL in setup step 3.
 
 ---
 
+## Deploy (Streamlit Community Cloud, free)
+
+1. Go to **https://share.streamlit.io**, sign in with GitHub, click **Create app → Deploy a public app from GitHub**.
+2. Repository `AdarshChauarsiya/Agentic_Chatbot`, branch `main`, main file `app.py`.
+3. **Advanced settings → Python 3.12**. Leave **Secrets empty**: every visitor enters their own keys on the setup screen.
+4. Click **Deploy**. The first build takes a few minutes.
+
+Notes for the hosted version:
+- The "Load from .env" button only appears when a local `.env` file exists, so it never shows online.
+- The **Customer loan** tool needs a loan API reachable from the internet; `http://127.0.0.1:5000` only works locally.
+
 ## Tools
 
 | | Tool | Category | Needs |
