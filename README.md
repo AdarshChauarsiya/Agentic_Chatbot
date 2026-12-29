@@ -37,6 +37,16 @@ Then enter `http://127.0.0.1:5000` as the Loan API URL in setup step 3.
 
 ---
 
+## Deploy on Render (free)
+
+The repo includes a `render.yaml` blueprint.
+
+1. Open **https://render.com/deploy?repo=https://github.com/AdarshChauarsiya/Agentic_Chatbot** and sign in (GitHub login works).
+2. Render reads `render.yaml`. Click **Deploy Blueprint**. Don't add any API keys.
+3. Wait for the build (about 3 to 5 minutes). Your link will be `https://karmax.onrender.com`, or similar if that name is taken.
+
+Free-plan services sleep after 15 minutes with no visitors. The next visit takes about a minute to wake the app up.
+
 ## Deploy (Streamlit Community Cloud, free)
 
 1. Go to **https://share.streamlit.io**, sign in with GitHub, click **Create app → Deploy a public app from GitHub**.
